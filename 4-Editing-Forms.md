@@ -15,7 +15,7 @@ The first stage of adding a field involves modifying the appearance of the form.
 
 - Mandatory fields should be indicated with an asterisk (*).
 
-> *Note*: In some cases, it may be necessary to drastically alter the appearance of the form in order to accomodate needed changes. In this event, large numbers of fields should be organised into similarly sized groups using frames.
+> *Note:* In some cases, it may be necessary to drastically alter the appearance of the form in order to accomodate needed changes. In this event, large numbers of fields should be organised into similarly sized groups using frames.
 
 ##### Field Settings
 
@@ -129,12 +129,14 @@ The second stage of adding fields to forms involves updating the [`ConstParams`]
 | Condition | Array Update |
 | --------- | ------------ |
 | `FO_INP_NEWFIELD` is a required field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-| `FO_INP_NEWFIELD` is a time field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-| `FO_INP_NEWFIELD` needs spellchecking | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-| `FO_INP_NEWFIELD` end the line of output | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-| `FO_INP_NEWFIELD` is an option field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-| `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` needs spellchecking | `spellCheckedInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` is a time field | `timeTextInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` ends the line of output | `lineBreakList(4) = FO_INP_NEWFIELD` |
+| `FO_INP_NEWFIELD` is an option field | `optionInputs(FO_INP_NEWFIELD) = FO_OPT_NEWFIELD` |
+| `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | `optionFields(FO_OPT_PARENT, FO_INP_NEWFIELD) = CHILD_NRM` |
    
+> *Note:* Pay attention to when the `_OPT_` and `_INP_` prefixes are used, as using the wrong prefix will lead to incorrect functionality.
+
 #### Updating Excel Sheet
 The final stage of adding elements to a particular form is to change the `fields` excel sheet. This sheet is hidden by default, and should be hidden again once changes have been made to it. This sheet defines the titles that get paired to the text from the form in the output that gets sent to the user's clipboard. When a new field is added to a form, that form's title list should be found, and the new field's title should be added in the appropriate location.
 
