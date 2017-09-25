@@ -73,7 +73,7 @@ The form constants section is divided into two sub-sections. The first lists all
 
 The second sub-section assigns an additional moniker to those fields that are option fields, enabling a forms option fields to be iterated through in a convenient manner.
 
-```vba
+```
 ' Eg. Form Constants for TO Form
 Public Const TO_INP_CTCHECKED = 1
 Public Const TO_INP_SHOWS = 2
