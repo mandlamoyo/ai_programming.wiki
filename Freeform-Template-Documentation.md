@@ -1,5 +1,3 @@
-# Freeform Template Documentation
-
 ## Table of Contents
 - [Forms](#forms)
 - [Modules](#modules)
@@ -10,7 +8,7 @@
     + [Universal Constants](#universal-constants)
     + [Form Constants](#form-constants)
     + [General Params](#general-params)
-    + [Parameter Array Declaration/Initialisation](#parameter-array-declarationinitialisation)
+    + [Parameter Array Initialisation](#parameter-array-initialisation)
     + [Errors](#errors)
 - [Editing Forms](#editing-forms)
   * [Adding Fields](#adding-fields)
@@ -52,7 +50,7 @@ The `TemplateGlobalFunctions` module contains the functional code that is shared
 | `CheckSpellingWords()` | Deprecated. |
 | `ValidateTimeInputs()` | Evaluates whether the input in a time field is valid, according to the 24 hour `hhmm` clock format. This function does not throw an error for an empty input, as this would require all time inputs to be mandatory. |
 | `ValidateComboBoxes()` | Ensures that the input in combo boxes is either empty, "YES", or "NO" (Case insensitive). An exception exists for the "Inward Crew/Stock Checked" combo box on the `TO` form, which is also allowed to have "N/A" as a valid input. |
-| `SetActiveChildFields()` | When a combo box has it's value set or changed, this function de/activates all it's child fields according to the relationship specified in [the `initOptionFields` array](#parameter-array-declarationinitialisation). |
+| `SetActiveChildFields()` | When a combo box has it's value set or changed, this function de/activates all it's child fields according to the relationship specified in [the `initOptionFields` array](#parameter-array-initialisation). |
 | `SetErrorText()` | Sets form error text field using standardised text for various error types. |
 | `isInt()` | Evaluates whether an input value is numeric. |
 | `isRadio()` | Determines whether an input is a combo box or not. |
@@ -100,7 +98,7 @@ There are seven general parameters for each form, some or all of which will need
 | `X_OFFSET` | Horizontal offset of this form's cells in the `field` sheet |
 | `Y_OFFSET` | Vertical offset of this form's cells in the `field` sheet |
 
-#### Parameter Array Declaration/Initialisation
+#### Parameter Array Initialisation
 Six arrays are used throughout the application to enforce certain parameter types and conditions that dictate form input. These arrays correspond to the following series of initialisation functions whose content must be configured to match their respective forms. The arrays are sized automatically according to the respective `NUM_FIELDS` value specified in the [General Params](#general-params) section, and each fields moniker can be used to specify whether it is active for that particular array's purpose:
 
 ```
@@ -280,18 +278,18 @@ The second stage of adding fields to forms involves updating the [`ConstParams`]
    `FULL_RANGE` and `CELL RANGE` should be updated in order to fit the new size of the form's section in the [`fields`](#updating-fields-excel-sheet) sheet.
    `X_OFFSET` and `Y_OFFSET` should not be changed.
    
-3. Add new field to relevent [Parameter Arrays](#parameter-array-declarationinitialisation)
+3. Add new field to relevent [Parameter Arrays](#parameter-array-initialisation)
    
    For an example field, `FO_INP_NEWFIELD`:
    
    | Condition | Array Update |
    | --------- | ------------ |
-   | `FO_INP_NEWFIELD` is a required field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is a time field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` needs spellchecking | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` end the line of output | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is an option field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` is a required field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` is a time field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` needs spellchecking | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` end the line of output | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` is an option field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+   | `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
    
 #### Updating Excel Sheet
 The final stage of adding elements to a particular form is to change the `fields` excel sheet. This sheet is hidden by default, and should be hidden again once changes have been made to it. This sheet defines the titles that get paired to the text from the form in the output that gets sent to the user's clipboard. When a new field is added to a form, that form's title list should be found, and the new field's title should be added in the appropriate location.
