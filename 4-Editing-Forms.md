@@ -1,7 +1,7 @@
 In order to successfully edit the application, a number of changes must be made to ensure that the various components coordinate as expected. The majority of changes are contained within the [`ConstParams`](#constparams) module, but in some cases changes in other section of the application may be required. This section outlines the two most likely situations in which changes will be made - adding and removing elements from forms.
 
-### Adding Fields
-#### Changing Form Appearance
+## Adding Fields
+### Changing Form Appearance
 
 The first stage of adding a field involves modifying the appearance of the form. Using the drag and drop editor, fields should be added in such a way that the visual layout of the form remains consistent and cohesive.
 
@@ -17,7 +17,7 @@ The first stage of adding a field involves modifying the appearance of the form.
 
 > *Note:* In some cases, it may be necessary to drastically alter the appearance of the form in order to accomodate needed changes. In this event, large numbers of fields should be organised into similarly sized groups using frames.
 
-##### Field Settings
+#### Field Settings
 
 The drag and drop view has a window that allows field parameters to be changed to alter appearance and function. This section specifies which parameters need to be set to particular values in order to maintain consistent behaviour across fields and forms.
 
@@ -45,14 +45,14 @@ For time fields:
 | MaxLength | 4 |
 
 
-##### Naming Convention
+#### Naming Convention
 
 For the application to function correctly, fields must be named following a specific format. Every field should be named `InputN`, where N is the position of that field on the form. So the first field should be `Input1`, the second `Input2`, and so on. Every field should have a descriptive label, named `LabelN` following the same pattern, such that `Label3` is the label for `Input3`.
 
-##### Updating Form Code
+#### Updating Form Code
 Although most of the application functionality is implemented elsewhere, some changes may need to be made to the code within each actual form object. This code is accessible by double-clicking on a particular form template from the drag and drop view. The form code is separated in `Sub` subroutines, and in the following circumstances, these must be added and edited directly. Subroutines do not need to be arranged in any particular order, but it is highly recommended to organise them in a grouped and logical order.
 
-###### Populating Combo Boxes
+##### Populating Combo Boxes
 If the field being added is a combo box, then code needs to be added to create the options that consist of the fields valid input values. Every form has a `userForm_Initialize()` function, and for a combo box named `Input4`, the following two lines need to be added to this subroutine in order to populate it when a user clicks on it.
 
 ```
@@ -66,7 +66,7 @@ These lines must come before the final line of the function:
 initialiseForm [form constant name], Me
 ```
 
-###### Linking Options with Children
+##### Linking Options with Children
 If the new field is a combo box that has children, another subroutine must be implemented so that changes to the combo box de/activates its children in real time. If the same `Input4` from the above example is an option field with the form constant `FO_OPT_CTCHECKED`, then the following subroutine would be used:
 
 ```
@@ -79,7 +79,7 @@ Private Sub Input4_Change()
 End Sub
 ```
 
-###### Textbox Right Click
+##### Textbox Right Click
 For large text boxes, in order enable copy and paste by right clicking the mouse, the following subrouting needs to be added to the form code. For text input `Input2':
 
 ```
@@ -88,7 +88,7 @@ Private Sub Input2_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVa
 End Sub
 ```
 
-###### Number-Only Text Input
+##### Number-Only Text Input
 In some cases, it is desirable to only allow numeric input into a text box. WHere this is the case, the following subroutine must be added to the form code. For text input `Input2`:
 
 ```
@@ -97,15 +97,15 @@ Private Sub Input2_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 End Sub
 ```
 
-#### Updating Existing Elements
+### Updating Existing Elements
 
-##### Cascading Name Values
+#### Cascading Name Values
 Once all new fields (and their accompanying labels) have been added, **all** fields and labels on the form that come after a newly added field must have their names adjusted such that their number matches their new position. So if a form with 10 fields has a new field added at the third position, previous inputs and labels 3 - 10 must then be incremented by one.
 
-##### Updating TabIndex
+#### Updating TabIndex
 Along with updating the names of fields, the `TabIndex` must also be adjusted. This is the parameter that determines in which order fields are traversed when the user presses the tab key to jump from field to field. This must be updated when fields are added to ensure users can continue to navigate the form efficiently.
 
-#### Updating Constant Parameters
+### Updating Constant Parameters
 The second stage of adding fields to forms involves updating the [`ConstParams`](#constparams) module. This involves 5 steps, although some of these might be unnecessary depending on the type of input:
 
 1. Add the field to the list of [form constants](#form-constants)
@@ -137,10 +137,10 @@ The second stage of adding fields to forms involves updating the [`ConstParams`]
    
 > *Note:* Pay attention to when the `_OPT_` and `_INP_` prefixes are used, as using the wrong prefix will lead to incorrect functionality.
 
-#### Updating Excel Sheet
+### Updating Excel Sheet
 The final stage of adding elements to a particular form is to change the `fields` excel sheet. This sheet is hidden by default, and should be hidden again once changes have been made to it. This sheet defines the titles that get paired to the text from the form in the output that gets sent to the user's clipboard. When a new field is added to a form, that form's title list should be found, and the new field's title should be added in the appropriate location.
 
-### Removing Fields
+## Removing Fields
 Removing fields involves most of the same processes as field addition, but reversed:
 
 - Ensure remaining fields are re-positioned to maintain visual cohesion.
