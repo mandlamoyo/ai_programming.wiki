@@ -1,0 +1,1 @@
+The Freeform Template application consists of five forms: `Default`, `Signal`, `Infrastructure`, `FO`, and `TO`. These forms have a small amount of code implemented within their respective objects, with the vast majority implemented in separate modules explained below.
