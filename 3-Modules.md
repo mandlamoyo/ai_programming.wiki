@@ -96,9 +96,8 @@ requiredInputs(FO_INP_CTCHECKED) = 1
    Specifies which option fields have child fields.  
    Allocates child fields to their parent field.  
    Establishes whether child fields become activated on 'yes' or 'no' input.
- 
-      `CHILD_NRM` constant: child active when parent is active.  
-      `CHILD_REV' constant: child active when parent is inactive.  
+      *`CHILD_NRM` constant: child active when parent is active.  
+      *`CHILD_REV` constant: child active when parent is inactive.  
 
 #### Errors
 Errors are accumulated in the `errorTypes` array. This array contains six integers, representing errors of different kinds, in order to facilitate the subsequent error messages that get displayed on the form. It is filled in the functions defined in the [`TemplateGlobalFunctions`](#templateglobalfunctions) module.
