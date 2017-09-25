@@ -126,14 +126,14 @@ The second stage of adding fields to forms involves updating the [`ConstParams`]
    
    For an example field, `FO_INP_NEWFIELD`:
    
-   | Condition | Array Update |
-   | --------- | ------------ |
-   | `FO_INP_NEWFIELD` is a required field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is a time field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` needs spellchecking | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` end the line of output | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is an option field | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
-   | `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | Set `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| Condition | Array Update |
+| --------- | ------------ |
+| `FO_INP_NEWFIELD` is a required field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` is a time field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` needs spellchecking | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` end the line of output | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` is an option field | `requiredInputs(FO_INP_NEWFIELD) = 1` |
+| `FO_INP_NEWFIELD` is child of `FO_INP_PARENT` | `requiredInputs(FO_INP_NEWFIELD) = 1` |
    
 #### Updating Excel Sheet
 The final stage of adding elements to a particular form is to change the `fields` excel sheet. This sheet is hidden by default, and should be hidden again once changes have been made to it. This sheet defines the titles that get paired to the text from the form in the output that gets sent to the user's clipboard. When a new field is added to a form, that form's title list should be found, and the new field's title should be added in the appropriate location.
