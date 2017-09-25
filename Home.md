@@ -213,21 +213,21 @@ Although most of the application functionality is implemented elsewhere, some ch
 ###### Populating Combo Boxes
 If the field being added is a combo box, then code needs to be added to create the options that consist of the fields valid input values. Every form has a `userForm_Initialize()` function, and for a combo box named `Input4`, the following two lines need to be added to this subroutine in order to populate it when a user clicks on it.
 
-```vba
+```
 Me.Input4.AddItem "Yes"
 Me.Input4.AddItem "No"
 ```
 
 These lines must come before the final line of the function:
 
-```vba
+```
 initialiseForm [form constant name], Me
 ```
 
 ###### Linking Options with Children
 If the new field is a combo box that has children, another subroutine must be implemented so that changes to the combo box de/activates its children in real time. If the same `Input4` from the above example is an option field with the form constant `FO_OPT_CTCHECKED`, then the following subroutine would be used:
 
-```vba
+```
 Private Sub Input4_Change()
     If UCase(Me.Input1.Value) = "YES" Then
         SetActiveChildFields FO_OPT_CTCHECKED, True
@@ -240,7 +240,7 @@ End Sub
 ###### Textbox Right Click
 For large text boxes, in order enable copy and paste by right clicking the mouse, the following subrouting needs to be added to the form code. For text input `Input2':
 
-```vba
+```
 Private Sub Input2_MouseUp(ByVal Button As Integer, ByVal Shift As Integer, ByVal X As Single, ByVal Y As Single)
     If Button = vbKeyRButton Then Call ShowTextMenu(Me.Controls("Input2"))
 End Sub
@@ -249,7 +249,7 @@ End Sub
 ###### Number-Only Text Input
 In some cases, it is desirable to only allow numeric input into a text box. WHere this is the case, the following subroutine must be added to the form code. For text input `Input2`:
 
-```vba
+```
 Private Sub Input2_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
     isInt KeyAscii
 End Sub
@@ -325,7 +325,8 @@ It is also advised to keep a backup working file that is updated whenever a new 
 The second stage of preparing the file for production is to change the code in the `ufrmMain` form to make sure that when the pop up form is closed, the entire application terminates as well. 
 
 The working file keeps the application running when the pop up is closed, allowing the developer to subsequently access the code and make alterations. This is inappropriate for a tool in production, and the following changes in the `UserForm_Terminate()` function prevent this from occurring:
-```vba
+
+```
 Private Sub UserForm_Terminate()
    ' Delete this line
     Windows(ThisWorkbook.Name).Visible = True
@@ -334,5 +335,6 @@ Private Sub UserForm_Terminate()
     Application.Quit
 End Sub
 ```
+
 > **Note:** Once this change has been made and the file has been saved and closed, you will no longer be able to access the code to make further edits. As such, it is **extremely important** to make sure to rename a copy of the file before doing so, and ensuring that no further changes need to be made before the file is ready to be put to use.
  
