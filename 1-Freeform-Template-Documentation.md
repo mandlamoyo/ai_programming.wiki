@@ -1,4 +1,4 @@
-# Table of Contents
+## Table of Contents
 - [Forms](#forms)
 - [Modules](#modules)
   * [TemplateActivation](#templateactivation)
