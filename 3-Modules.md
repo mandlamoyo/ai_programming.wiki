@@ -96,6 +96,7 @@ requiredInputs(FO_INP_CTCHECKED) = 1
    Specifies which option fields have child fields.  
    Allocates child fields to their parent field.  
    Establishes whether child fields become activated on 'yes' or 'no' input.
+
       *`CHILD_NRM` constant: child active when parent is active.  
       *`CHILD_REV` constant: child active when parent is inactive.  
 
