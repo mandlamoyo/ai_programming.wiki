@@ -93,10 +93,10 @@ requiredInputs(FO_INP_CTCHECKED) = 1
 
 * `initOptionFields()`
 
-   Some option fields have child questions which become mandatory to complete when a particular input is entered.
-   Specifies which option fields have child fields.
-   Allocates child fields to their parent field.
-   Establishes whether child fields become activated on 'yes' or 'no' input.
+   Some option fields have child questions which become mandatory to complete when a particular input is entered.  
+   Specifies which option fields have child fields.  
+   Allocates child fields to their parent field.  
+   Establishes whether child fields become activated on 'yes' or 'no' input.  
 
 #### Errors
 Errors are accumulated in the `errorTypes` array. This array contains six integers, representing errors of different kinds, in order to facilitate the subsequent error messages that get displayed on the form. It is filled in the functions defined in the [`TemplateGlobalFunctions`](#templateglobalfunctions) module.
